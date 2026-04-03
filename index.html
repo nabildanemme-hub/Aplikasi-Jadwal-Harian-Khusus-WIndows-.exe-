@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jadwal Harian</title>
+    <link rel="stylesheet" href="css.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="glass-panel">
+    <header>
+    <div class="calendar-header">
+        <h2 id="monthDisplay">April 2026</h2>
+        <div class="nav-btns">
+            <button id="prevMonth"><i class="fa-solid fa-chevron-left"></i></button>
+            <button id="nextMonth"><i class="fa-solid fa-chevron-right"></i></button>
+        </div>
+    </div>
+    <div class="calendar-grid" id="calendarGrid"></div>
+
+    <div class="export-section">
+    <h3><i class="fa-solid fa-file-pdf"></i> Ekspor Jadwal</h3>
+    <div class="export-controls">
+        <div class="input-group">
+            <label>Dari:</label>
+            <input type="date" id="exportFrom">
+        </div>
+        <div class="input-group">
+            <label>Sampai:</label>
+            <input type="date" id="exportTo">
+        </div>
+        <button id="exportBtn"><i class="fa-solid fa-download"></i> Buat PDF</button>
+    </div>
+</div>
+
+
+    
+    <div class="selected-date-title">
+        <i class="fa-regular fa-calendar-check"></i>
+        <span id="currentDate">Pilih Tanggal</span>
+    </div>
+</header>
+
+
+        <div class="progress-section">
+            <div class="progress-box">
+                <span>Progress Hari Ini</span>
+                <div class="progress-bar-bg"><div class="progress-fill" id="dailyProgress"></div></div>
+                <span id="dailyText">0%</span>
+            </div>
+            <div class="progress-box">
+                <span>Progress Minggu Ini</span>
+                <div class="progress-bar-bg"><div class="progress-fill weekly" id="weeklyProgress"></div></div>
+                <span id="weeklyText">0%</span>
+            </div>
+        </div>
+
+        
+
+        <div class="input-section">
+            <input type="text" id="taskInput" placeholder="Tambahkan jadwal baru...">
+            <button id="addBtn"><i class="fa-solid fa-plus"></i> Tambah</button>
+        </div>
+
+        <ul class="task-list" id="taskList">
+            </ul>
+    </div>  <div id="printArea" style="display: none;"></div>
+
+    
+
+    
+
+    <script src="renderer.js"></script>
+</body>
+</html>

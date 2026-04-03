@@ -1,0 +1,334 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    /* Background gradient dinamis yang menonjolkan efek glass */
+    background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%, #2c3e50);
+    background-size: 200% 200%;
+    animation: gradientBG 10s ease infinite;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #fff;
+    overflow: hidden;
+}
+
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* --- Efek Liquid Glass --- */
+.glass-panel {
+    width: 90%;
+    max-width: 600px;
+    height: 90vh;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+    border-radius: 24px;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    overflow-y: auto;
+}
+
+/* Sembunyikan scrollbar agar lebih rapi */
+.glass-panel::-webkit-scrollbar { width: 0; }
+
+header .date-container {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    font-size: 1.2rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    padding-bottom: 15px;
+}
+
+/* --- Progress Bar --- */
+.progress-section {
+    display: flex;
+    gap: 20px;
+}
+
+.progress-box {
+    flex: 1;
+    background: rgba(0, 0, 0, 0.2);
+    padding: 15px;
+    border-radius: 15px;
+    font-size: 0.85rem;
+}
+
+.progress-bar-bg {
+    width: 100%;
+    height: 8px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    margin: 8px 0;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #00f2fe 0%, #4facfe 100%);
+    width: 0%;
+    border-radius: 10px;
+    transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.progress-fill.weekly {
+    background: linear-gradient(90deg, #fbc2eb 0%, #a6c1ee 100%);
+}
+
+/* --- Input Section --- */
+.input-section {
+    display: flex;
+    gap: 10px;
+}
+
+input[type="text"] {
+    flex: 1;
+    padding: 12px 20px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+    font-size: 1rem;
+    outline: none;
+    transition: all 0.3s;
+}
+
+input[type="text"]:focus {
+    background: rgba(255, 255, 255, 0.2);
+    box-shadow: 0 0 15px rgba(79, 172, 254, 0.5);
+}
+
+input[type="text"]::placeholder { color: rgba(255, 255, 255, 0.6); }
+
+button {
+    padding: 12px 20px;
+    border-radius: 12px;
+    border: none;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    cursor: pointer;
+    font-weight: 600;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(118, 75, 162, 0.4);
+}
+
+/* --- Task List & Animations --- */
+.task-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.task-item {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 15px 20px;
+    border-radius: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: all 0.3s ease;
+    animation: slideIn 0.4s ease forwards;
+}
+
+@keyframes slideIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.task-item:hover { background: rgba(255, 255, 255, 0.15); }
+
+.task-content {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    cursor: pointer;
+    flex: 1;
+}
+
+.task-content.completed span {
+    text-decoration: line-through;
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.checkbox {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 2px solid #4facfe;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: 0.3s;
+}
+
+.task-content.completed .checkbox {
+    background: #4facfe;
+}
+
+.task-content.completed .checkbox::after {
+    content: '\f00c';
+    font-family: 'Font Awesome 6 Free';
+    font-weight: 900;
+    font-size: 10px;
+}
+
+.actions button {
+    padding: 8px 12px;
+    font-size: 0.9rem;
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.2);
+}
+
+.actions .edit-btn:hover { background: rgba(255, 193, 7, 0.5); }
+.actions .delete-btn:hover { background: rgba(244, 67, 54, 0.5); }
+
+.calendar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 5px;
+    background: rgba(255, 255, 255, 0.05);
+    padding: 10px;
+    border-radius: 15px;
+    margin-bottom: 20px;
+}
+
+.calendar-day {
+    aspect-ratio: 1 / 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    border-radius: 8px;
+    font-size: 0.8rem;
+    transition: 0.3s;
+}
+
+.calendar-day:hover { background: rgba(255, 255, 255, 0.2); }
+
+.calendar-day.active {
+    background: #4facfe;
+    color: white;
+    font-weight: bold;
+    box-shadow: 0 0 10px rgba(79, 172, 254, 0.5);
+}
+
+.calendar-day.today {
+    border: 1px solid #4facfe;
+}
+
+.selected-date-title {
+    font-weight: 500;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    margin-bottom: 10px;
+}
+
+
+
+
+.export-section {
+    margin-top: 30px;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 15px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.export-controls {
+    display: flex;
+    gap: 15px;
+    align-items: flex-end;
+    margin-top: 10px;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    flex: 1;
+}
+
+.input-group label { font-size: 0.75rem; opacity: 0.8; }
+
+.input-group input {
+    background: rgba(0, 0, 0, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: white;
+    padding: 8px;
+    border-radius: 8px;
+    outline: none;
+}
+
+/* CSS Khusus Cetak agar PDF terlihat rapi */
+@media print {
+    body * { visibility: hidden; }
+    #printArea, #printArea * { visibility: visible; }
+    #printArea {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        color: black;
+    }
+    .print-day-block {
+        margin-bottom: 20px;
+        page-break-inside: avoid;
+    }
+}
+
+/* Jangan pakai display: none, tapi pakai cara ini agar tetap terbaca sistem */
+#printArea {
+    position: absolute;
+    left: -9999px; 
+    top: 0;
+    color: black !important;
+}
+
+@media print {
+    /* Sembunyikan semua yang ada di layar laptop */
+    body > *:not(#printArea) {
+        display: none !important;
+    }
+
+    /* Tampilkan area print di kertas */
+    #printArea {
+        position: static !important;
+        left: 0 !important;
+        display: block !important;
+        width: 100% !important;
+    }
+    
+    /* Pastikan teks warna hitam agar terbaca di kertas */
+    #printArea * {
+        color: black !important;
+    }
+}

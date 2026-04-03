@@ -1,0 +1,26 @@
+{
+  "name": "jadwal-harian-liquid",
+  "version": "1.0.0",
+  "description": "Aplikasi Jadwal Harian Tema Liquid Glass",
+  "main": "main.js",
+  "author": "Muhammad Nabil Al Ma'ruf",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win"
+  },
+  "build": {
+    "appId": "com.kejawan.jadwalharian",
+    "productName": "Jadwal Harian Liquid",
+    "win": {
+      "target": "nsis",
+      "icon": "ku.ico"
+    },
+    "directories": {
+      "output": "dist"
+    }
+  },
+  "devDependencies": {
+    "electron": "^30.0.0",
+    "electron-builder": "^26.8.1"
+  }
+}
